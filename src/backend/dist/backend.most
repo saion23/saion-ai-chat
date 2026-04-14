@@ -1,0 +1,63 @@
+// Version: 1.0.0
+type ChatId__922926295 = Text;
+type Chat__792738717 =
+  {
+    createdAt : Timestamp__301639476;
+    id : ChatId__922926295;
+    title : Text;
+    userId : UserId__158757552
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MessageId__291319400 = Text;
+type Message__454780518 =
+  {
+    chatId : ChatId__922926295;
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : MessageId__291319400;
+    role : Role__300349085
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Role__300349085 = {#assistant; #user};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable var apiKey : Text;
+  stable var chatCounter : Nat;
+  stable chats :
+    {
+      var root : Node__46230540<ChatId__922926295, Chat__792738717>;
+      var size : Nat__490723111
+    };
+  stable var messageCounter : Nat;
+  stable messages :
+    {
+      var root :
+        Node__46230540<ChatId__922926295, List__415060402<Message__454780518>>;
+      var size : Nat__490723111
+    }
+};

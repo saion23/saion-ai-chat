@@ -1,0 +1,70 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type SendMessageRequest = 
+ record {
+   chatId: ChatId;
+   content: text;
+ };
+type Role = 
+ variant {
+   assistant;
+   user;
+ };
+type MessageView = 
+ record {
+   chatId: ChatId;
+   content: text;
+   createdAt: Timestamp;
+   id: MessageId;
+   role: Role;
+ };
+type MessageId = text;
+type CreateChatRequest = record {title: text;};
+type ChatSummary = 
+ record {
+   createdAt: Timestamp;
+   id: ChatId;
+   title: text;
+ };
+type ChatId = text;
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createChat: (req: CreateChatRequest) -> (ChatSummary);
+  deleteChat: (chatId: ChatId) -> ();
+  getCallerUserRole: () -> (UserRole) query;
+  getChatMessages: (chatId: ChatId) -> (vec MessageView) query;
+  isCallerAdmin: () -> (bool) query;
+  listChats: () -> (vec ChatSummary) query;
+  sendMessage: (req: SendMessageRequest) -> (MessageView);
+  setApiKey: (key: text) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateChatTitle: (chatId: ChatId, title: text) -> ();
+}

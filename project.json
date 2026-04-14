@@ -1,0 +1,24 @@
+{
+  "overview": "SAION is a ChatGPT-style AI chat application where users can sign in with Internet Identity, create unlimited private conversations, and get AI responses powered by OpenAI. Each user's chat history is securely stored and isolated in the canister.",
+  "features": [
+    "Internet Identity login — secure, passwordless sign-in",
+    "Unlimited private chats with full conversation history",
+    "AI responses powered by OpenAI via http-outcalls",
+    "Auto-generated chat titles from first message",
+    "Delete chats with confirmation",
+    "ChatGPT-style dark-mode interface with sidebar",
+    "Responsive layout — sidebar collapses on mobile",
+    "Loading animations while AI responds",
+    "Smooth fade/slide transitions throughout"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ai",
+    "chat",
+    "openai",
+    "internet-identity",
+    "dark-mode",
+    "productivity"
+  ],
+  "last_updated": "2026-04-12T11:24:19.541Z"
+}
